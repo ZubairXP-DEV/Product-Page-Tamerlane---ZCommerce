@@ -1,0 +1,55 @@
+# Zoho Sync Application .htaccess
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Security headers
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
+
+# Hide sensitive files
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.json">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "composer.*">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Protect config directory
+<Directory "config">
+    Order allow,deny
+    Deny from all
+</Directory>
+
+# Protect logs directory
+<Directory "logs">
+    Order allow,deny
+    Deny from all
+</Directory>
+
+# Protect src directory
+<Directory "src">
+    Order allow,deny
+    Deny from all
+</Directory>
+
+# Webhook endpoint
+RewriteRule ^webhook$ webhook.php [L,QSA]
+
+# API endpoints
+RewriteRule ^api/sync$ sync.php [L,QSA]
+RewriteRule ^api/webhook-setup$ webhook-setup.php [L,QSA]
+RewriteRule ^api/products$ api/products.php [L,QSA]
+RewriteRule ^api/product$ api/product.php [L,QSA]
+
+# Default index
+DirectoryIndex index.php

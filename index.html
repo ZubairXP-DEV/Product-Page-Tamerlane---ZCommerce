@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cannabis Marketplace</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Main Container -->
+    <div class="marketplace-container">
+      <!-- Header Section -->
+      <header class="marketplace-header">
+        <h1 class="page-title">Browse the Marketplace</h1>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search By: Strain, Form, Rating etc..."
+          />
+          <button class="search-button">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Product Request -->
+        <p class="product-request">
+          Didn't find what you're looking for? Fill out our
+          <a href="https://buy.tamerlane.com/pages/product-request-form" class="request-link">product request form</a>
+          and we'll reach out
+        </p>
+      </header>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Added mobile controls for filters and sort -->
+        <div class="mobile-controls">
+          <button class="mobile-filter-btn" id="mobileFilterBtn">
+            <svg
+              class="filter-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon
+                points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"
+              ></polygon>
+            </svg>
+            Filters
+          </button>
+          <button class="mobile-sort-btn" id="mobileSortBtn">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="7" y1="12" x2="21" y2="12"></line>
+              <line x1="12" y1="18" x2="21" y2="18"></line>
+            </svg>
+            Sort
+          </button>
+        </div>
+
+        <!-- Mobile Filter Toggle -->
+        <button class="mobile-filter-toggle" id="mobileFilterToggle">
+          <span class="hamburger"></span>
+          <span class="hamburger"></span>
+          <span class="hamburger"></span>
+          Filters
+        </button>
+
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar" id="filtersSidebar">
+          <!-- Added mobile filter header with close button -->
+          <div class="mobile-filter-header">
+            <div class="mobile-filter-title">
+              <svg
+                class="filter-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polygon
+                  points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"
+                ></polygon>
+              </svg>
+              Filters
+            </div>
+            <button class="mobile-close-btn" id="mobileCloseBtn">×</button>
+          </div>
+
+          <!-- Added mobile filter back button for individual filter views -->
+          <div class="mobile-filter-back" id="mobileFilterBack">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="15,18 9,12 15,6"></polyline>
+            </svg>
+            <span id="filterBackTitle">HAS DEFECT</span>
+          </div>
+
+          <!-- Added mobile all option for individual filter views -->
+          <div class="mobile-all-option" id="mobileAllOption">
+            <span>All</span>
+            <div class="mobile-all-checkmark">✓</div>
+          </div>
+
+          <div class="filters-container">
+            <!-- Price Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                PRICE<span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <div class="range-inputs">
+                  <input
+                    type="number"
+                    class="range-input"
+                    id="priceMin"
+                    value="0.04"
+                    min="0.04"
+                    max="18.00"
+                    step="0.01"
+                  />
+                  <span class="range-separator">-</span>
+                  <input
+                    type="number"
+                    class="range-input"
+                    id="priceMax"
+                    value="18.00"
+                    min="0.04"
+                    max="18.00"
+                    step="0.01"
+                  />
+                </div>
+                <div class="dual-range-slider">
+                  <div class="slider-track"></div>
+                  <div class="slider-range" id="priceRange"></div>
+                  <input
+                    type="range"
+                    class="slider-thumb"
+                    id="priceSliderMin"
+                    min="0.04"
+                    max="18.00"
+                    value="0.04"
+                    step="0.01"
+                  />
+                  <input
+                    type="range"
+                    class="slider-thumb"
+                    id="priceSliderMax"
+                    min="0.04"
+                    max="18.00"
+                    value="18.00"
+                    step="0.01"
+                  />
+                </div>
+                <div class="slider-labels">
+                  <span>0.04</span>
+                  <span>4.53</span>
+                  <span>9.02</span>
+                  <span>13.51</span>
+                  <span>18.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Has Defect Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                HAS DEFECT <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="defect" value="no" />
+                  <span class="checkmark"></span>
+                  No <span class="count">(20)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="defect" value="yes" />
+                  <span class="checkmark"></span>
+                  Yes <span class="count">(67)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- BIG Tree Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                VERIFIED BY BIG TREE <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="thc" value="yes" />
+                  <span class="checkmark"></span>
+                  Yes <span class="count">(60)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Total Grade Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                TOTAL GRADE <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="grade" value="0-80" />
+                  <span class="checkmark"></span>
+                  0 to 80 <span class="count">(42)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="grade" value="80+" />
+                  <span class="checkmark"></span>
+                  80+ <span class="count">(18)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Environment Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                ENVIRONMENT <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="environment"
+                    value="concentrate"
+                  />
+                  <span class="checkmark"></span>
+                  Concentrate <span class="count">(3)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="environment" value="extract" />
+                  <span class="checkmark"></span>
+                  Extract <span class="count">(10)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="environment"
+                    value="hoop-house"
+                  />
+                  <span class="checkmark"></span>
+                  Hoop House <span class="count">(49)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="environment" value="indoor" />
+                  <span class="checkmark"></span>
+                  Indoor <span class="count">(11)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="environment" value="na" />
+                  <span class="checkmark"></span>
+                  N/A <span class="count">(4)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="environment" value="outdoor" />
+                  <span class="checkmark"></span>
+                  Outdoor <span class="count">(10)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Product Type Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                PRODUCT TYPE <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="a-flower" />
+                  <span class="checkmark"></span>
+                  A-Flower <span class="count">(17)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="ab-mix" />
+                  <span class="checkmark"></span>
+                  A/B Mix <span class="count">(104)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="b-flower" />
+                  <span class="checkmark"></span>
+                  B-Flower <span class="count">(60)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="clone" />
+                  <span class="checkmark"></span>
+                  Clone <span class="count">(15)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="crude" />
+                  <span class="checkmark"></span>
+                  Crude <span class="count">(2)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="crumble" />
+                  <span class="checkmark"></span>
+                  Crumble <span class="count">(6)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="product-type"
+                    value="distillate"
+                  />
+                  <span class="checkmark"></span>
+                  Distillate <span class="count">(18)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="product-type"
+                    value="extract-material"
+                  />
+                  <span class="checkmark"></span>
+                  Extract Material <span class="count">(9)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="product-type"
+                    value="fresh-frozen"
+                  />
+                  <span class="checkmark"></span>
+                  Fresh Frozen <span class="count">(57)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="kief" />
+                  <span class="checkmark"></span>
+                  Kief <span class="count">(1)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="product-type"
+                    value="live-resin"
+                  />
+                  <span class="checkmark"></span>
+                  Live Resin <span class="count">(1)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="product-type"
+                    value="mixed-material"
+                  />
+                  <span class="checkmark"></span>
+                  Mixed Material<span class="count">(15)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="other" />
+                  <span class="checkmark"></span>
+                  Other<span class="count">(8)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="pre-roll" />
+                  <span class="checkmark"></span>
+                  Pre-Roll<span class="count">(5)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="product-type"
+                    value="pressed-rosin"
+                  />
+                  <span class="checkmark"></span>
+                  Pressed Rosin<span class="count">(3)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="trim" />
+                  <span class="checkmark"></span>
+                  Trim<span class="count">(78)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="product-type" value="wax" />
+                  <span class="checkmark"></span>
+                  Wax<span class="count">(20)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Process Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                PROCESS <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="process"
+                    value="bucked-shucked"
+                  />
+                  <span class="checkmark"></span>
+                  Bucked and Shucked <span class="count">(2)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="process" value="ethanol" />
+                  <span class="checkmark"></span>
+                  Ethanol <span class="count">(5)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="process" value="farm-cut" />
+                  <span class="checkmark"></span>
+                  Farm Cut <span class="count">(4)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="process" value="hydrocarbon" />
+                  <span class="checkmark"></span>
+                  Hydrocarbon Extraction (BHO/PHO)
+                  <span class="count">(12)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="process" value="pressed-hash" />
+                  <span class="checkmark"></span>
+                  Pressed Hash Rosin <span class="count">(2)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="process"
+                    value="trimmed-machine"
+                  />
+                  <span class="checkmark"></span>
+                  Trimmed Dry - Machine <span class="count">(53)</span>
+                </label>
+                <label class="filter-option">
+                  <input
+                    type="checkbox"
+                    name="process"
+                    value="trimmed-scissor"
+                  />
+                  <span class="checkmark"></span>
+                  Trimmed Dry - Scissor <span class="count">(8)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="process" value="untrimmed" />
+                  <span class="checkmark"></span>
+                  Untrimmed <span class="count">(1)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Total THC Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                TOTAL THC <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="thc" value="10+" />
+                  <span class="checkmark"></span>
+                  From 10.00 <span class="count">(2)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Potency Test Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                POTENCY TEST <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="potency" value="tested" />
+                  <span class="checkmark"></span>
+                  Tested <span class="count">(2)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pesticide Test Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                PESTICIDE TEST <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="pesticide" value="--" />
+                  <span class="checkmark"></span>
+                  -- <span class="count">(85)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="pesticide" value="pass" />
+                  <span class="checkmark"></span>
+                  Pass <span class="count">(2)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Heavy Metals Test Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                HEAVY METALS TEST <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="heavy-metals" value="--" />
+                  <span class="checkmark"></span>
+                  -- <span class="count">(87)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Microbial Test Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                MICROBIAL TEST <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" name="microbial" value="--" />
+                  <span class="checkmark"></span>
+                  -- <span class="count">(85)</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" name="microbial" value="pass" />
+                  <span class="checkmark"></span>
+                  Pass <span class="count">(2)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Quantity Filter -->
+            <div class="filter-section">
+              <h3 class="filter-title">
+                QUANTITY (G) <span class="filter-arrow">▼</span>
+              </h3>
+              <div class="filter-options">
+                <div class="range-inputs">
+                  <input
+                    type="number"
+                    class="range-input"
+                    id="quantityMin"
+                    value="55"
+                    min="55"
+                    max="263496"
+                  />
+                  <span class="range-separator">-</span>
+                  <input
+                    type="number"
+                    class="range-input"
+                    id="quantityMax"
+                    value="263496"
+                    min="55"
+                    max="263496"
+                  />
+                </div>
+                <div class="dual-range-slider">
+                  <div class="slider-track"></div>
+                  <div class="slider-range" id="quantityRange"></div>
+                  <input
+                    type="range"
+                    class="slider-thumb"
+                    id="quantitySliderMin"
+                    min="55"
+                    max="263496"
+                    value="55"
+                  />
+                  <input
+                    type="range"
+                    class="slider-thumb"
+                    id="quantitySliderMax"
+                    min="55"
+                    max="263496"
+                    value="263496"
+                  />
+                </div>
+                <div class="slider-labels">
+                  <span>55</span>
+                  <span>87,869</span>
+                  <span>175,682</span>
+                  <span>263,496</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Added mobile view items button -->
+          <button class="mobile-view-items" id="mobileViewItems">
+            VIEW ITEMS
+          </button>
+        </aside>
+
+        <!-- Products Section -->
+        <main class="products-section">
+          <!-- Products Header -->
+          <div class="products-header">
+            <div class="products-count">0 products</div>
+            <div class="products-controls">
+              <select class="sort-dropdown">
+                <option value="grade-high-low">Total Grade: High - Low</option>
+                <option value="grade-low-high">Total Grade: Low - High</option>
+                <option value="price-high-low">Price: High - Low</option>
+                <option value="price-low-high">Price: Low - High</option>
+              </select>
+              <!-- <div class="view-toggle">
+                <button class="view-btn active" data-view="grid">
+                  <svg role="presentation" viewBox="0 0 36 36">
+                    <path
+                      fill="currentColor"
+                      d="M8 0L0 0L0 8L8 8L8 0ZM14 0L22 0L22 8L14 8L14 0ZM36 0L28 0L28 8L36 8L36 0ZM0 14L8 14L8 22L0 22L0 14ZM22 14L14 14L14 22L22 22L22 14ZM28 14L36 14L36 22L28 22L28 14ZM8 28L0 28L0 36L8 36L8 28ZM14 28L22 28L22 36L14 36L14 28ZM28 36L28 28L36 28L36 36L28 36Z"
+                    ></path>
+                  </svg>
+                </button>
+                <button class="view-btn" data-view="list">
+                  <svg role="presentation" viewBox="0 0 18 18">
+                    <path
+                      d="M8 1.030067h9c.5522847 0 1 .44771525 1 1s-.4477153 1-1 1H8c-.55228475 0-1-.44771525-1-1s.44771525-1 1-1zm0 7h9c.5522847 0 1 .44771525 1 1s-.4477153 1-1 1H8c-.55228475 0-1-.44771525-1-1s.44771525-1 1-1zm0 7h9c.5522847 0 1 .4477153 1 1s-.4477153 1-1 1H8c-.55228475 0-1-.4477153-1-1s.44771525-1 1-1zm-7-15h2c.55228475 0 1 .44771525 1 1v2c0 .55228475-.44771525 1-1 1H1c-.55228475 0-1-.44771525-1-1v-2c0-.55228475.44771525-1 1-1zm0 7h2c.55228475 0 1 .44771525 1 1v2c0 .55228475-.44771525 1-1 1H1c-.55228475 0-1-.44771525-1-1v-2c0-.55228475.44771525-1 1-1zm0 7h2c.55228475 0 1 .4477153 1 1v2c0 .5522847-.44771525 1-1 1H1c-.55228475 0-1-.4477153-1-1v-2c0-.55228475.44771525-1 1-1z"
+                      fill="currentColor"
+                    ></path>
+                  </svg>
+                </button>
+              </div> -->
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="products-grid" id="productsGrid">
+            <!-- Product cards will be generated by JavaScript -->
+          </div>
+
+          <!-- Pagination Section -->
+          <div class="pagination-section">
+            <p class="viewed-count">You've viewed 0 of 0 products</p>
+            <div class="pagination-controls">
+              <button class="pagination-btn prev-btn" id="prevBtn" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15,18 9,12 15,6"></polyline>
+                </svg>
+                Previous
+              </button>
+              <span class="page-info" id="pageInfo">Page 1 of 922</span>
+              <button class="pagination-btn next-btn" id="nextBtn">
+                Next
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9,18 15,12 9,6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Added sort modal for mobile -->
+    <div class="sort-modal" id="sortModal">
+      <div class="sort-modal-header">
+        <h3 class="sort-modal-title">Sort</h3>
+        <button class="sort-modal-close" id="sortModalClose">×</button>
+      </div>
+      <div class="sort-options">
+        <div class="sort-option" data-value="grade-high-low">
+          Total Grade: High - Low
+        </div>
+        <div class="sort-option" data-value="grade-low-high">
+          Total Grade: Low - High
+        </div>
+        <div class="sort-option" data-value="price-high-low">
+          Price: High to Low
+        </div>
+        <div class="sort-option" data-value="price-low-high">
+          Price: Low to High
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <p class="loading-text">Loading products...</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
